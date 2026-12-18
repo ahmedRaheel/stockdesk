@@ -1,3 +1,4 @@
+import Brand from "./Brand";
 import GrowthCenter from "./GrowthCenter";
 import StorefrontManager from "./StorefrontManager";
 import MigrationCenter from "./MigrationCenter";
@@ -20,6 +21,7 @@ import {
   Globe2,
   FileSpreadsheet,
   LayoutDashboard,
+  Menu,
   Package,
   ShoppingCart,
   ArrowLeftRight,
@@ -193,6 +195,32 @@ const icons: any = {
   settings: Settings,
   audit: History,
 };
+/** Navigation groups contain only route keys; the existing permission filter remains authoritative. */
+const navigationGroups = [
+  {
+    label: "Overview",
+    routes: ["dashboard", "growth", "forecasts", "reports", "alerts"],
+  },
+  {
+    label: "Sales & checkout",
+    routes: ["pos", "sales", "tills", "approvals", "offline"],
+  },
+  {
+    label: "Inventory & purchasing",
+    routes: [
+      "products", "movements", "purchasing", "warehouses", "batches",
+      "counts", "catalogtools", "imports", "migration", "payables",
+    ],
+  },
+  {
+    label: "Customer engagement",
+    routes: ["khata", "memberships", "promotions", "campaigns", "feedback", "storefront"],
+  },
+  {
+    label: "Administration",
+    routes: ["businesses", "team", "roles", "lookups", "taxes", "settings", "audit"],
+  },
+];
 const status = (p: any) =>
   p.stock <= 0
     ? "Out of stock"
@@ -228,6 +256,15 @@ export default function Workspace({ onLogout }: { onLogout: () => void }) {
     [tendered, setTendered] = useState(""),
     [receipt, setReceipt] = useState<any>(null),
     [page, setPage] = useState(0);
+  const [navigationOpen, setNavigationOpen] = useState(false);
+  useEffect(() => {
+    if (!navigationOpen) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setNavigationOpen(false);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [navigationOpen]);
   const [saleLocations,setSaleLocations]=useState<{id:string;name:string;kind:string}[]>([]);
   const [saleLocation,setSaleLocation]=useState('');
   useEffect(()=>{
@@ -379,6 +416,7 @@ export default function Workspace({ onLogout }: { onLogout: () => void }) {
   }, [toast]);
   const navigate = (v: string) => {
     setView(v);
+    setNavigationOpen(false);
     setSearch("");
     setCategory("");
     setFilter("");
@@ -960,14 +998,16 @@ export default function Workspace({ onLogout }: { onLogout: () => void }) {
   );
   return (
     <div className={"app density-" + density}>
-      <aside className="sidebar">
-        <a className="brand" href="/">
-          <span>
-            <Boxes size={24} />
-          </span>{" "}
-          {tr("StockDesk")}
-          <span className="saas">{tr("HQ")}</span>
+      {navigationOpen && (
+        <button className="navigation-scrim" onClick={() => setNavigationOpen(false)} aria-label={tr("Close navigation")} />
+      )}
+      <aside id="stockdesk-navigation" className={"sidebar" + (navigationOpen ? " navigation-open" : "")}>
+        <a className="brand-link" href="/">
+          <Brand />
         </a>
+        <button className="navigation-close icon-button" onClick={() => setNavigationOpen(false)} aria-label={tr("Close navigation")}>
+          <X size={20} />
+        </button>
         <div className="workspace-label">{tr("WORKSPACE")}</div>
         <div className="business-select">
           <Building2 size={18} />
@@ -993,43 +1033,52 @@ export default function Workspace({ onLogout }: { onLogout: () => void }) {
             <small>Sample transactions · Not real sales</small>
           </div>
         )}
-        <nav>
-          {nav.map((v) => {
-            const Icon = icons[v];
+        <nav aria-label={tr("Main navigation")}>
+          {navigationGroups.map((group) => {
+            const routes = group.routes.filter((route) => nav.includes(route));
+            if (!routes.length) return null;
             return (
-              <button
-                key={v}
-                title={tr(titles[v][0])}
-                aria-label={tr(titles[v][0])}
-                aria-current={view === v ? "page" : undefined}
-                className={view === v ? "active" : ""}
-                disabled={busy}
-                onClick={() => navigate(v)}
-              >
-                <Icon size={18} />
-                {language === "ur"
-                  ? navUr[v] || tr(titles[v][0])
-                  : v === "dashboard"
-                    ? tr("Overview")
-                    : v === "pos"
-                      ? tr("Point of sale")
-                      : v === "team"
-                        ? tr("Team & roles")
-                        : v === "businesses"
-                          ? tr("Businesses")
-                          : v === "audit"
-                            ? tr("Activity log")
-                            : v === "products"
-                              ? tr("Inventory")
-                              : v === "forecasts"
-                                ? tr("Forecasts")
-                                : v === "movements"
-                                  ? tr("Stock ledger")
-                                  : tr(titles[v][0])}
-                {v === "products" && !!low.length && (
-                  <small>{low.length}</small>
-                )}
-              </button>
+              <section className="navigation-group" key={group.label}>
+                <h6>{tr(group.label)}</h6>
+                {routes.map((v) => {
+                  const Icon = icons[v];
+                  return (
+                    <button
+                      key={v}
+                      title={tr(titles[v][0])}
+                      aria-label={tr(titles[v][0])}
+                      aria-current={view === v ? "page" : undefined}
+                      className={view === v ? "active" : ""}
+                      disabled={busy}
+                      onClick={() => navigate(v)}
+                    >
+                      <Icon size={18} />
+                      {language === "ur"
+                        ? navUr[v] || tr(titles[v][0])
+                        : v === "dashboard"
+                          ? tr("Overview")
+                          : v === "pos"
+                            ? tr("Point of sale")
+                            : v === "team"
+                              ? tr("Team & roles")
+                              : v === "businesses"
+                                ? tr("Businesses")
+                                : v === "audit"
+                                  ? tr("Activity log")
+                                  : v === "products"
+                                    ? tr("Inventory")
+                                    : v === "forecasts"
+                                      ? tr("Forecasts")
+                                      : v === "movements"
+                                        ? tr("Stock ledger")
+                                        : tr(titles[v][0])}
+                      {v === "products" && !!low.length && (
+                        <small>{low.length}</small>
+                      )}
+                    </button>
+                  );
+                })}
+              </section>
             );
           })}
         </nav>
@@ -1060,6 +1109,15 @@ export default function Workspace({ onLogout }: { onLogout: () => void }) {
       </aside>
       <div className="main-shell">
         <header>
+          <button
+            className="navigation-toggle icon-button"
+            aria-label={tr("Open navigation")}
+            aria-expanded={navigationOpen}
+            aria-controls="stockdesk-navigation"
+            onClick={() => setNavigationOpen((open) => !open)}
+          >
+            <Menu size={20} />
+          </button>
           <div className="breadcrumb">
             {" "}
             {tr("Workspace")} <span>/</span> <b>{tr(titles[view][0])}</b>

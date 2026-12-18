@@ -2,11 +2,13 @@ import { t as tr } from "./i18n";
 import { useLanguage } from "./i18n";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Boxes, ShieldCheck, ArrowRight, Loader2 } from "lucide-react";
+import { ShieldCheck, ArrowRight, Loader2 } from "lucide-react";
 import Workspace from "./Workspace";
 import PublicStorefront from "./PublicStorefront";
 import PublicFeedback from "./PublicFeedback";
 import ErrorBoundary from "./ErrorBoundary";
+import "@fontsource-variable/inter/index.css";
+import Brand from "./Brand";
 import "./styles.css";
 import "./premium.css";
 function App() {
@@ -67,12 +69,7 @@ function App() {
   return (
     <div className="auth-page">
       <div className="auth-story">
-        <div className="brand">
-          <span>
-            <Boxes size={26} />
-          </span>{" "}
-          {tr("StockDesk")}{" "}
-        </div>
+        <Brand />
         <div className="eyebrow">{tr("INVENTORY & POINT OF SALE")}</div>
         <h1>
           {" "}
