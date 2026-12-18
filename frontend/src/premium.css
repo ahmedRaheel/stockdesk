@@ -1,60 +1,349 @@
-/* StockDesk premium visual system. Bootstrap 5 layout/utilities layered below these overrides. */
-:root { --bg:#f5f7fb; --paper:#fff; --ink:#17243a; --muted:#66758b; --line:#e4eaf2; --green:#2457b9; --green-light:#eaf1ff; --bs-primary:#2457b9; --bs-body-font-family:Inter,"Segoe UI",Arial,sans-serif; --bs-body-color:#17243a; }
-body { background:var(--bg); font-family:Inter,"Segoe UI",Arial,StockDeskArabic,sans-serif; letter-spacing:-.01em; }
-.sidebar {background:linear-gradient(168deg,#101c32 0%,#172941 56%,#102037 100%);width:255px;padding:27px 16px;border-right:1px solid rgba(255,255,255,.08);box-shadow:12px 0 45px rgba(12,27,55,.045)}
-.sidebar .brand {margin-bottom:31px;font-weight:740;letter-spacing:-.05em;color:#fff}
-.sidebar .brand >span:first-child {width:39px;height:39px;background:linear-gradient(135deg,#477ad5,#2256ad);box-shadow:0 7px 19px #061b4860;border-radius:12px}
-.sidebar nav {gap:4px;padding-bottom:10px}
-.sidebar nav button {font-size:12.5px; font-weight:540; padding:11px 13px; border-radius:9px;color:#aab9ce;transition:background .18s ease,color .18s ease}
-.sidebar nav button:hover {background:rgba(255,255,255,.075);color:#fff}
-.sidebar nav button.active {background:linear-gradient(105deg,rgba(63,117,204,.32),rgba(63,117,204,.13));color:#fff;box-shadow:inset 3px 0 #8bb5ff;border:1px solid rgba(137,177,255,.13);font-weight:650}
-.sidebar nav button.active svg {color:#a9c8ff}
-.workspace-label{color:#879bb8;font-size:10px;letter-spacing:.17em}
-.business-select{background:#22354e;border:1px solid #34465d;border-radius:10px;color:#b3c5db;padding:12px}
-.business-select select{color:#fff}
-.sidebar-bottom{border-top:1px solid #ffffff1b;padding-top:16px}
-.main-shell {margin-left:255px}
-.main-shell>header{background:rgba(255,255,255,.92);border-bottom:1px solid #e8edf5;box-shadow:0 3px 12px rgba(16,32,66,.025);min-height:68px}
-main{padding:34px 38px;max-width:1640px}
-.page-heading{margin-bottom:27px}
-h1{font-weight:750;letter-spacing:-.055em;font-size:clamp(26px,2.6vw,35px)}
-h2{font-weight:700;letter-spacing:-.027em}
-.page-heading p{font-size:13px;color:#6f7e92}
-.panel{background:#fff;border:1px solid #e4eaf2;border-radius:14px;box-shadow:0 5px 18px rgba(20,40,76,.035);padding:23px}
-.panel:hover{border-color:#dbe4f0}
-.primary,.secondary,.mini{border-radius:9px;padding:10px 15px;font-size:12px;font-weight:650}
-.primary{background:#2657b4;border-color:#2657b4;box-shadow:0 4px 11px #225bb32e;color:#fff}
-.primary:hover{background:#1b4695;border-color:#1b4695}
-.secondary,.mini{color:#3b4c64;border-color:#dbe4ef;background:#fff}
-.secondary:hover,.mini:hover{background:#f5f8ff;border-color:#bdcde6}
-input:not([type=checkbox]):not([type=radio]),select,textarea{border-radius:8px;accent-color:#285abb}
-input:focus,select:focus,textarea:focus{outline-color:#93b7f2}
-.table{--bs-table-bg:transparent;--bs-table-color:#26354b;--bs-table-border-color:#e9eef6}
-table th{background:#f8fafd;color:#62718a;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.065em}
-table td{font-size:12.5px}
-table tbody tr:hover{background:#f8fbff}
-.auth-page{background:linear-gradient(118deg,#101f38 0 51%,#f4f7fc 51% 100%)}
-.auth-story{color:#fff}
-.auth-story p{color:#b5c6dd}
-.auth-card{border-radius:18px;box-shadow:0 20px 80px #0f27472a;border:1px solid #e6eaf2}
-.auth-card h2{font-size:24px}
-.offline-desk .panel h2{display:flex;gap:10px;align-items:center;margin-bottom:9px}
-.offline-desk .panel h2 svg{color:var(--green)}
-.offline-desk .alert{border-radius:12px;padding:15px 18px;font-size:13px}
-.offline-desk textarea{width:100%;resize:vertical}
-.offline-desk .table-responsive{overflow:auto}
-@media (max-width:950px){.sidebar{width:215px}.main-shell{margin-left:215px}main{padding:24px 18px}}
-@media (max-width:720px){.sidebar{width:100%;position:relative;inset:auto;max-height:320px}.sidebar nav{flex-direction:row;overflow-x:auto}.sidebar nav button{flex-shrink:0}.main-shell{margin-left:0}main{padding:18px 12px}.auth-page{background:#f5f7fb}.auth-story{background:#12233e;padding:28px}}
+/*
+ * Fervidex design system — shared with Fervidex People.
+ * Brand accents describe actions and selection. Operational status colors
+ * (success, warning, error) remain independent of brand colors.
+ */
+:root {
+  --fervidex-red: #df3042;
+  --fervidex-red-hover: #c3283a;
+  --fervidex-red-soft: #fff0f1;
+  --fervidex-ink: #192133;
+  --fervidex-muted: #70798b;
+  --fervidex-line: #e5e8ef;
+  --fervidex-canvas: #f6f7fa;
+  --fervidex-surface: #fff;
+  --fervidex-font: "Inter Variable", "Segoe UI", Arial, sans-serif;
+  --fervidex-sidebar: 235px;
+  --fervidex-radius: 13px;
+  --fervidex-shadow: 0 2px 4px #25344f04;
+  --bg: var(--fervidex-canvas);
+  --paper: var(--fervidex-surface);
+  --ink: var(--fervidex-ink);
+  --muted: var(--fervidex-muted);
+  --line: var(--fervidex-line);
+  /* Compatibility aliases for the existing StockDesk action styles. */
+  --green: var(--fervidex-red);
+  --green-light: var(--fervidex-red-soft);
+  --bs-primary: var(--fervidex-red);
+  --bs-primary-rgb: 223, 48, 66;
+  --bs-body-font-family: var(--fervidex-font);
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--bg);
+  --bs-border-color: var(--line);
+  --bs-border-radius: 7px;
+  --bs-border-radius-lg: var(--fervidex-radius);
+  --bs-link-color: var(--fervidex-red);
+  --bs-link-hover-color: var(--fervidex-red-hover);
+}
 
-/* Release 1.39: consistent Bootstrap-inspired premium retail dashboard */
-.demo-workspace-banner{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:3px;margin:14px 3px 16px;padding:11px 12px;border:1px solid rgba(253,199,100,.35);background:rgba(245,158,11,.10);border-radius:12px;color:#ffda95;font-size:10px;font-weight:780;letter-spacing:.10em}
-.demo-workspace-banner small{display:block;flex:0 0 100%;font-size:10px;color:#d6c5ad;letter-spacing:0;font-weight:450;padding-left:14px}
-.demo-workspace-dot{width:7px;height:7px;background:#f6bd56;border-radius:50%}
-:root{--bs-border-radius:.65rem;--bs-border-radius-lg:.9rem;--bs-box-shadow-sm:0 5px 20px rgba(19,40,80,.055)}
-.panel,.card{transition:box-shadow .18s ease,border-color .18s ease}
-.panel:focus-within,.card:focus-within{border-color:#9abaf0;box-shadow:0 8px 26px rgba(30,75,145,.08)}
-button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #80b4fa!important;outline-offset:2px}
-.table-responsive{border-radius:10px}
-.table>:not(caption)>*>*{padding:.8rem .9rem}
-.badge{font-weight:650;letter-spacing:.015em}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 13px/1.5 var(--fervidex-font);
+  letter-spacing: -0.015em;
+}
+
+h1 { font-size: 27px; font-weight: 650; letter-spacing: -1px; }
+h2 { font-size: 16px; font-weight: 650; letter-spacing: -0.52px; }
+h3 { font-weight: 600; }
+button, input, select, textarea { font: inherit; }
+button svg { flex-shrink: 0; stroke-width: 1.8; }
+
+/* Brand lockup and workspace navigation */
+.fervidex-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+  direction: ltr;
+  white-space: nowrap;
+}
+.fervidex-lockup > svg { flex: none; width: 29px; height: 29px; }
+.fervidex-wordmark { font-size: 18px; font-weight: 750; letter-spacing: -0.85px; }
+.fervidex-wordmark > span { color: var(--fervidex-red); font-weight: 500; }
+.brand-link { display: flex; align-items: center; padding: 0 16px; min-height: 71px; flex: none; }
+.sidebar {
+  inset: 0 auto 0 0;
+  width: var(--fervidex-sidebar);
+  padding: 0;
+  background: var(--paper);
+  border: 0;
+  border-inline-end: 1px solid var(--line);
+  color: var(--ink);
+  box-shadow: none;
+  overflow: hidden;
+}
+.workspace-label { margin: 10px 16px 5px; color: #8a93a5; font-size: 10px; letter-spacing: 1.25px; }
+.business-select {
+  margin: 4px 16px 10px;
+  padding: 10px;
+  flex: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: #475167;
+  box-shadow: 0 2px 4px #18213b05;
+}
+.business-select select { font-size: 12.5px; color: var(--ink); font-weight: 600; }
+.business-select select option { color: var(--ink); background: var(--paper); }
+
+.sidebar nav {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 13px 22px;
+  scrollbar-width: thin;
+  scrollbar-color: #e8ebf1 transparent;
+}
+.navigation-group h6 {
+  margin: 19px 13px 8px;
+  color: #788398;
+  font-size: 10px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+}
+.sidebar nav button {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 39px;
+  padding: 9px 12px;
+  margin: 2px 0;
+  gap: 10px;
+  border: 0;
+  border-radius: 7px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: #545f72;
+  text-align: start;
+}
+.sidebar nav button:hover { background: #f6f7f9; color: var(--ink); }
+.sidebar nav button.active {
+  color: #c3283a;
+  background: var(--fervidex-red-soft);
+  box-shadow: none;
+  font-weight: 620;
+}
+.sidebar nav button.active svg { color: currentColor; }
+.sidebar nav button small {
+  margin-inline-start: auto;
+  background: #fff3dc;
+  color: #86550d;
+  font-size: 11px;
+}
+.sidebar-bottom { margin-top: 0; padding: 12px 16px 16px; border-top: 1px solid var(--line); flex: none; }
+.secure { padding: 5px 0 12px; color: var(--muted); font-size: 11px; }
+.secure svg { color: #079672; }
+.profile { padding: 12px 0 0; border-color: var(--line); }
+.profile b { color: var(--ink); font-weight: 620; }
+.profile small, .profile .icon-button { color: var(--muted); }
+.avatar { border-radius: 50%; color: #475167; background: #eef1f7; }
+.demo-workspace-banner {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px;
+  margin: 4px 16px 9px; padding: 9px 10px;
+  border: 1px solid #f0e1ba; background: #fff8e9; border-radius: 8px;
+  color: #86550d; font-size: 10px; font-weight: 700; letter-spacing: .05em;
+}
+.demo-workspace-banner small { flex-basis: 100%; color: #86550d; font-size: 10px; font-weight: 450; letter-spacing: 0; }
+.demo-workspace-dot { width: 7px; height: 7px; background: #c08422; border-radius: 50%; }
+.navigation-toggle, .navigation-close, .navigation-scrim { display: none; }
+
+/* Shared application shell */
+.main-shell { margin-left: var(--fervidex-sidebar); min-width: 0; }
+html[dir="rtl"] .main-shell { margin-left: 0; margin-right: var(--fervidex-sidebar); }
+html[dir="rtl"] .sidebar { inset: 0 0 0 auto; border-inline-end: 1px solid var(--line); border-left: 1px solid var(--line); border-right: 0; }
+.main-shell > header {
+  min-height: 69px;
+  height: auto;
+  padding: 10px 32px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  gap: 14px;
+}
+.breadcrumb { margin: 0; align-items: center; gap: 9px; color: var(--muted); flex-wrap: wrap; }
+.breadcrumb b { color: var(--ink); font-weight: 550; }
+.header-right { gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.icon-button { color: #697386; border-radius: 7px; }
+.icon-button:hover { background: #f6f7f9; color: var(--fervidex-red-hover); }
+.role-chip, .subtle-tag { border-radius: 7px; background: #f7f8fa; color: #657088; border-color: var(--line); }
+.density-control { border-color: var(--line); border-radius: 7px; color: #545f72; }
+main { max-width: 1650px; padding: 29px 32px; }
+.page-heading { margin-bottom: 23px; }
+.page-heading p { color: var(--muted); font-size: 12.5px; }
+.eyebrow { color: #788398; font-size: 10px; letter-spacing: 1.15px; }
+
+/* Buttons, inputs, panels and data-dense retail workflows */
+.primary, .secondary, .mini { border-radius: 7px; font-size: 12.5px; font-weight: 500; }
+.primary, .secondary { padding: 9px 14px; min-height: 38px; }
+.primary, .btn-primary {
+  --bs-btn-bg: var(--fervidex-red);
+  --bs-btn-border-color: var(--fervidex-red);
+  --bs-btn-hover-bg: var(--fervidex-red-hover);
+  --bs-btn-hover-border-color: var(--fervidex-red-hover);
+  --bs-btn-active-bg: var(--fervidex-red-hover);
+  --bs-btn-active-border-color: var(--fervidex-red-hover);
+  background: var(--fervidex-red);
+  border-color: var(--fervidex-red);
+  color: #fff;
+  box-shadow: 0 2px 4px #e8304420;
+}
+.primary:hover:not(:disabled), .btn-primary:hover:not(:disabled) { background: var(--fervidex-red-hover); border-color: var(--fervidex-red-hover); color: #fff; }
+.secondary, .mini { background: var(--paper); border-color: #dfe3ea; color: #394357; box-shadow: 0 1px 2px #20273b06; }
+.secondary:hover:not(:disabled), .mini:hover:not(:disabled) { background: #f8f9fc; border-color: #c9cfd8; }
+.text-button { color: var(--fervidex-red-hover); }
+
+input:not([type="checkbox"]):not([type="radio"]), select, textarea, .search {
+  border-radius: 7px;
+  accent-color: var(--fervidex-red);
+}
+.field input, .field select, .field textarea, .search, .toolbar select {
+  border-color: #dfe3ea;
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--fervidex-red); }
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--fervidex-red-hover);
+  outline-offset: 3px;
+}
+.form-control:focus, .form-select:focus { border-color: var(--fervidex-red); box-shadow: 0 0 0 3px #df304220; }
+.form-check-input:checked { background-color: var(--fervidex-red); border-color: var(--fervidex-red); }
+
+.panel, .kpi, .business-card, .product-tile, .card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--fervidex-radius);
+  box-shadow: var(--fervidex-shadow);
+  min-width: 0;
+}
+.panel { padding: 22px; }
+.panel-heading { margin-bottom: 18px; }
+.panel-heading > svg { color: var(--muted); }
+.kpis { gap: 17px; margin-bottom: 18px; }
+.kpi { padding: 17px 19px; }
+.kpi > div { font-size: 12px; font-weight: 530; color: #525e71; }
+.kpi > div svg { width: 30px; height: 30px; padding: 6px; border-radius: 8px; color: var(--fervidex-red); background: var(--fervidex-red-soft); }
+.kpi strong { font-size: 30px; font-weight: 670; line-height: 1.15; letter-spacing: -1px; margin: 12px 0 7px; }
+.kpi small { color: var(--muted); font-size: 11px; }
+.kpi.warm { border-top-color: #b8822a; }
+.kpi.warm > div svg { color: #86550d; background: #fff3dc; }
+.dashboard-grid { gap: 17px; margin-bottom: 18px; }
+.chart-total { font-weight: 670; color: var(--ink); }
+.chart-total span { color: var(--muted); }
+.chart-bar { background: #f4a6af; }
+.chart-column:nth-last-child(1) .chart-bar { background: var(--fervidex-red); }
+.chart-bar span { background: var(--ink); }
+.health-legend button, .health-ring small { color: var(--muted); }
+.health-legend b { color: var(--ink); }
+.table-scroll, .table-responsive { border-radius: 9px; }
+.table { --bs-table-bg: transparent; --bs-table-color: var(--ink); --bs-table-border-color: var(--line); }
+table th { background: #f7f8fa; color: #657088; font-size: 11px; font-weight: 650; letter-spacing: .03em; }
+table td { font-size: 12.5px; border-bottom-color: var(--line); }
+table tbody tr:hover { background: #f8f9fb; }
+.badge { border-radius: 6px; font-weight: 600; }
+.modal { border-radius: 13px; }
+.modal-overlay { background: #19213399; }
+
+.product-tile:hover:not(:disabled) { border-color: #edb8bf; background: #fff9fa; }
+.product-visual { background: #f1f3f7; color: #657088; }
+.product-info b, .tile-add { color: var(--fervidex-red-hover); }
+.cart { border-top: 3px solid var(--fervidex-red); }
+.payment-tabs button.selected, .entry-tabs button.active {
+  color: var(--fervidex-red-hover);
+  background: var(--fervidex-red-soft);
+  border-color: #efb5bd;
+}
+.forecast-tabs button.active { background: var(--fervidex-red); border-color: var(--fervidex-red); color: #fff; }
+
+/* Authentication: the same quiet corporate canvas and red action language. */
+.auth-page {
+  background: var(--bg);
+  gap: clamp(30px, 7vw, 100px);
+  min-height: 100vh;
+}
+.auth-story { color: var(--ink); }
+.auth-story .fervidex-lockup { margin-bottom: 45px; }
+.auth-story .fervidex-wordmark { font-size: 24px; }
+.auth-story h1 { color: var(--ink); font-size: clamp(32px, 4vw, 50px); font-weight: 650; letter-spacing: -1.8px; }
+.auth-story p { color: var(--muted); }
+.auth-feature { color: var(--muted); }
+.auth-feature svg { color: var(--fervidex-red); }
+.auth-card { width: 420px; max-width: 100%; border-radius: var(--fervidex-radius); border: 1px solid var(--line); box-shadow: 0 8px 30px #21293d0b; }
+.auth-card h2 { font-size: 22px; }
+.auth-card p, .auth-card > small { color: var(--muted); }
+
+/* Feature-level accents: retain distinct semantic metrics and alert states. */
+.growth-suite, .public-shop { color: var(--ink); font-family: var(--fervidex-font); }
+.growth-suite .growth-hero, .storefront-admin-hero { background: var(--paper) !important; border-color: var(--line); }
+.growth-kicker, .growth-pill { color: var(--fervidex-red-hover); }
+.growth-kpi, .shop-card, .shop-checkout { border-color: var(--line); border-radius: var(--fervidex-radius); box-shadow: var(--fervidex-shadow); }
+.growth-kpi strong, .storefront-stats strong, .shop-card-foot strong, .shop-total strong { color: var(--ink); }
+.growth-tabs button.active, .growth-pill, .growth-answer { background: var(--fervidex-red-soft); border-color: #efc9ce; color: var(--fervidex-red-hover); }
+.migration-drop { color: var(--fervidex-red-hover); border-color: #efc9ce; background: #fff9fa; }
+.migration-drop:hover, .migration-drop:focus-within { background: var(--fervidex-red-soft); }
+.public-shop { background: var(--bg); }
+.shop-logo span { background: var(--fervidex-red); }
+.shop-hero { background: #192133; border-radius: var(--fervidex-radius); }
+.shop-hero .growth-kicker { color: #ffc4cc; }
+.shop-qty button { background: var(--fervidex-red-soft); color: var(--fervidex-red-hover); border-color: #efc9ce; }
+.shop-card:hover { border-color: #efc9ce; }
+
+/* Mobile keeps the entire permission-filtered navigation and tenant selector. */
+@media (max-width: 1150px) {
+  main { padding: 25px; }
+  .main-shell > header { padding-inline: 24px; }
+}
+@media (max-width: 850px) {
+  .sidebar, html[dir="rtl"] .sidebar {
+    width: min(290px, 88vw);
+    position: fixed;
+    z-index: 40;
+    visibility: hidden;
+    transform: translateX(-105%);
+    transition: transform .2s ease, visibility .2s;
+  }
+  html[dir="rtl"] .sidebar { transform: translateX(105%); }
+  .sidebar.navigation-open, html[dir="rtl"] .sidebar.navigation-open { transform: translateX(0); visibility: visible; }
+  .brand-link { padding-inline-end: 40px; }
+  .sidebar .workspace-label, .sidebar .business-select, .sidebar .sidebar-bottom { display: flex; }
+  .sidebar .sidebar-bottom { display: block; }
+  .sidebar nav button { font-size: 13px; gap: 10px; padding: 10px 12px; }
+  .sidebar nav button small { display: inline; }
+  .navigation-toggle { display: inline-flex; flex: none; }
+  .navigation-close { display: inline-flex; position: absolute; inset-inline-end: 10px; top: 21px; }
+  .navigation-scrim { display: block; position: fixed; inset: 0; z-index: 39; border: 0; background: #19213366; }
+  .main-shell, html[dir="rtl"] .main-shell { margin: 0; }
+  .main-shell > header { padding: 10px 16px; flex-wrap: wrap; justify-content: flex-start; }
+  .header-right { margin-inline-start: auto; }
+  main { padding: 22px 18px; }
+  .auth-page { padding: 32px 24px; gap: 28px; }
+  .auth-story .fervidex-lockup { margin-bottom: 20px; }
+}
+@media (max-width: 550px) {
+  .main-shell > header { padding-inline: 12px; gap: 8px; }
+  .header-right { gap: 8px; }
+  main { padding: 18px 12px; }
+  .panel { padding: 15px; }
+  .kpi { padding: 14px 12px; }
+  .kpi strong { font-size: 23px; }
+  .auth-page { padding: 20px 14px; }
+  .auth-card { padding: 25px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+@media print {
+  .navigation-scrim, .navigation-toggle, .navigation-close { display: none !important; }
+}
+
+/* Keep the recovery desk's original spatial hierarchy. */
+.offline-desk .panel h2 { display: flex; gap: 10px; align-items: center; margin-bottom: 9px; }
+.offline-desk .panel h2 svg { color: var(--fervidex-red); }
+.offline-desk .alert { border-radius: 12px; padding: 15px 18px; font-size: 13px; }
+.offline-desk textarea { width: 100%; resize: vertical; }
+.offline-desk .table-responsive { overflow: auto; }
+.customer-feedback-page { background: var(--bg); color: var(--ink); max-width: none; }
+.customer-feedback-card { border-color: var(--line); border-radius: var(--fervidex-radius); box-shadow: var(--fervidex-shadow); }
+.auth-card > .secondary { margin-bottom: 10px; }

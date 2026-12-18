@@ -27,11 +27,12 @@ export default function PlotlyChart({
           {
             ...figure.layout,
             autosize: true,
+            colorway: ["#df3042", "#475167", "#079672", "#ce721b", "#788398"],
             font: {
-              family: "Segoe UI, Arial, sans-serif",
-              color: "#526175",
-              size: 12,
               ...figure.layout?.font,
+              family: "Inter Variable, Segoe UI, Arial, sans-serif",
+              color: "#70798b",
+              size: 12,
             },
           },
           {
